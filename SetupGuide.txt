@@ -1,0 +1,35 @@
+Using Unity Hub, add the project to Unity from repository.
+
+Open the folder where the project folder was downloaded in file explorer
+
+right click on an empty spot in the folder, click "open in terminal".
+
+In the terminal run "python -m venv .venv"
+
+Navigate to ./.venv/Scripts
+
+Run the "activate" script to activate the virtual environment.
+
+Once it is activated, enter these commands:
+
+pip install opencv-python
+pip install numpy
+
+Now open pythonRunner.cs
+
+Replace the path for public string pythonExecutablePath with your path. It should be in the form @"your/path/here";
+
+Troubleshooting:
+If you are getting this error:
+
+Python Error: [ WARN:0@0.098] global cap.cpp:477 cv::VideoCapture::open VIDEOIO(DSHOW): backend is generally available but can't be used to capture by index
+
+UnityEngine.Debug:LogError (object)
+PythonRunner/<RunPythonScriptAsync>d__2:MoveNext () (at Assets/Scripts/PythonRunner.cs:72)
+UnityEngine.UnitySynchronizationContext:ExecuteTasks ()
+
+Do this:
+
+Open tile_detection.py, line 204. It should be "cap = cv2.VideoCapture(0, cv2.CAP_DSHOW)"
+
+change the first parameter of VideoCapture to the index of your webcam. In most cases it is either 0 or 1.

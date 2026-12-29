@@ -1,0 +1,8 @@
+Bailey's prototype kit - extract into the repo folder (the one with Assets) AFTER merging Kade's branch.
+
+Assets/Scripts/BoardState.cs        Sprint 3 BoardState + Type Prefabs list (Mirror, Wall)
+Assets/Scripts/BoardMapAdapter.cs   NEW - Joey's BoardMap -> BoardState every 0.5 s, with the IsBoardValid lock
+Assets/Scripts/*.cs.meta            Original script IDs. Joey's Puzzle1 scene and SampleScene point to these.
+                                    (Kade's branch has different IDs, which would break both scenes.)
+Assets/TylerPieces_LocalTest/       Copies of Tyler's latest pieces from "Tyler Unity" (Mirror, Obstacle, Line laser,
+                                    Laser.cs, mirror sprite) for testing only.
